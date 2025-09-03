@@ -3,7 +3,8 @@ import Navbar from "../navabar/Navbar";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useNavigate } from "react-router-dom";
-import API from "../http"; // Axios instance
+import { API } from "../http";
+
 
 const Signup = () => {
   const navigate = useNavigate();

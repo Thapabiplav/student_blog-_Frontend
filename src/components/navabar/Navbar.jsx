@@ -4,13 +4,11 @@ import { Link, useNavigate } from "react-router-dom";
 const Navbar = () => {
   const navigate = useNavigate();
 
-  // Check if token exists in localStorage
   const token = localStorage.getItem("token");
 
-  // Logout function
   const handleLogout = () => {
     localStorage.removeItem("token");
-    navigate("/login");
+    navigate("/login")
   };
 
   return (
@@ -25,6 +23,7 @@ const Navbar = () => {
             </Link>
           </div>
           <div className="flex-grow" />
+
 
           <div className="hidden items-center justify-center gap-6 md:flex">
             {!token ? (
@@ -50,6 +49,12 @@ const Navbar = () => {
                 >
                   Create Blog
                 </Link>
+                <Link
+                  to="/my-blogs"
+                  className="font-dm text-sm font-medium text-slate-700"
+                >
+                  View My Blogs
+                </Link>
                 <button
                   onClick={handleLogout}
                   className="rounded-md bg-red-600 px-3 py-1.5 font-dm text-sm font-medium text-white shadow-md shadow-red-400/50 transition-transform duration-200 ease-in-out hover:scale-[1.03]"
@@ -60,7 +65,7 @@ const Navbar = () => {
             )}
           </div>
 
-          {/* Mobile menu button */}
+ 
           <div className="relative flex items-center justify-center md:hidden">
             <button type="button">
               <svg

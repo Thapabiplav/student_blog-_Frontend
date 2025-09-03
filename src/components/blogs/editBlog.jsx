@@ -3,7 +3,8 @@ import Navbar from "../navabar/Navbar";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useNavigate, useParams } from "react-router-dom";
-import API from "../http";
+import { apiAuth } from "../http";
+
 
 const EditBlog = () => {
   const navigate = useNavigate();
@@ -20,7 +21,7 @@ const EditBlog = () => {
   // Fetch existing blog
   const fetchBlog = async () => {
     try {
-      const res = await API.get(`/blog/${id}`);
+      const res = await apiAuth.get(`/blog/${id}`);
       const blog = res.data.data;
       setData({ title: blog.title, description: blog.description, img: null });
       if (blog.img) setPreview(`http://localhost:4000/storage/${blog.img}`);
@@ -58,7 +59,7 @@ const EditBlog = () => {
       formData.append("description", data.description);
       if (data.img) formData.append("img", data.img);
 
-      const res = await API.patch(`/blog/${id}`, formData, {
+      const res = await apiAuth.patch(`/blog/${id}`, formData, {
         headers: { "Content-Type": "multipart/form-data" },
       });
 

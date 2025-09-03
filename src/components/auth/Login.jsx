@@ -3,8 +3,8 @@ import Navbar from "../navabar/Navbar";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import axios from "axios";
-import API from "../http";
+import { API } from "../http";
+
 
 const Login = () => {
   const navigate = useNavigate();
@@ -25,20 +25,19 @@ const Login = () => {
 
     try {
       const response = await API.post("/login", data);
-    if (response.status = 201){
-      localStorage.setItem("token", response.data.token);
-      toast.success("Login successful!");
-      navigate("/");
-    }
-    else{
-         toast.error(
-       "Something went wrong. Try again!"
-      );
-    }
-    
+
+      if (response.status === 200) {
+        localStorage.setItem("token", response.data.token);
+        toast.success("Login successful!");
+        navigate("/");
+      } else {
+        toast.error(
+          response.data.message || "Something went wrong. Try again!"
+        );
+      }
     } catch (error) {
       toast.error(
-       "Something went wrong. Try again!"
+        error.response?.data?.message || "Something went wrong. Try again!"
       );
     } finally {
       setLoading(false);

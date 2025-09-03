@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../navabar/Navbar";
-import API from "../http"; // Axios instance
+import { apiAuth } from "../http"; // Axios instance
 import { toast } from "react-toastify";
 
 const MyBlogs = () => {
@@ -11,7 +11,7 @@ const MyBlogs = () => {
 
   const fetchMyBlogs = async () => {
     try {
-      const res = await API.get("/blog/user"); // call backend route
+      const res = await apiAuth.get("/blog/user");
       setBlogs(res.data.data || []);
     } catch (error) {
       toast.error(error.response?.data?.message || "Failed to fetch blogs");
@@ -71,7 +71,7 @@ const MyBlogs = () => {
                       </button>
 
                       <button
-                        onClick={() => navigate(`/edit-blog/${blog.id}`)}
+                        onClick={() => navigate(`/edit-page/${blog.id}`)}
                         className="px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-white rounded-lg font-medium transition duration-200"
                       >
                         Edit
@@ -80,7 +80,7 @@ const MyBlogs = () => {
                       <button
                         onClick={async () => {
                           try {
-                            await API.delete(`/blog/${blog.id}`);
+                            await apiAuth.delete(`/blog/${blog.id}`);
                             toast.success("Blog deleted successfully");
                             setBlogs((prev) =>
                               prev.filter((b) => b.id !== blog.id)

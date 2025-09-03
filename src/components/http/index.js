@@ -1,13 +1,20 @@
 import axios from "axios";
 
-const API = axios.create({
+export const API = axios.create({
   baseURL: "http://localhost:4000",
-  headers: {
-    "Content-Type": "application/json",
-    Accept: "application/json",
-    Authorization: `Bearer ${localStorage.getItem("token")}`
-  }
 });
 
+export const apiAuth = axios.create({
+  baseURL: "http://localhost:4000",
+});
 
-export default API
+// Add interceptor to always read latest token from localStorage
+apiAuth.interceptors.request.use((config) => {
+  const token = localStorage.getItem("token"); // get current token
+  if (token) {
+    config.headers.Authorization = token;
+  } else {
+    delete config.headers.Authorization;
+  }
+  return config;
+});

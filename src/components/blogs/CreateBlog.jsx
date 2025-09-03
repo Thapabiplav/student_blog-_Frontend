@@ -2,12 +2,12 @@ import React, { useState } from "react";
 import Navbar from "../navabar/Navbar";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { useNavigate } from "react-router-dom";
-import API from "../http";
+import { apiAuth } from "../http";
+
+
 
 
 const BlogCreate = () => {
-  const navigate = useNavigate();
   const [data, setData] = useState({
     title: "",
     description: "",
@@ -40,7 +40,7 @@ const BlogCreate = () => {
       formData.append("description", data.description);
       if (data.img) formData.append("img", data.img);
 
-      const res = await API.post("/blog", formData, {
+      const res = await apiAuth.post("/blog", formData, {
         headers: { "Content-Type": "multipart/form-data" },
       });
 
