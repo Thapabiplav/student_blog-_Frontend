@@ -12,7 +12,7 @@ export const apiAuth = axios.create({
 apiAuth.interceptors.request.use((config) => {
   const token = localStorage.getItem("token"); // get current token
   if (token) {
-    config.headers.Authorization = token;
+    config.headers.Authorization = `Bearer ${token}`;
   } else {
     delete config.headers.Authorization;
   }
